@@ -1,0 +1,37 @@
+graph TB
+    subgraph "Kullanıcı Arayüzü"
+        A[Streamlit Chat UI]
+        B[FastAPI /query endpoint]
+    end
+
+    subgraph "Agent Katmanı"
+        C[Orchestrator - Agent Loop]
+        D[System Prompt - Türkçe]
+        E[Claude API - Tool Use]
+    end
+
+    subgraph "Tool Katmanı"
+        F[get_flight_status]
+        G[get_passenger_complaints]
+        H[get_ticket_cancellations]
+        I[get_weather_reports]
+        J[get_maintenance_logs]
+        K[get_crew_assignments]
+        L[run_cross_analysis]
+    end
+
+    subgraph "Veri Katmanı"
+        M[(SQLite - aviation.db)]
+    end
+
+    A -->|HTTP POST| B
+    B --> C
+    C --> D
+    C <-->|messages + tools| E
+    E -->|tool_use| C
+    C -->|execute| F & G & H & I & J & K & L
+    F & G & H & I & J & K & L --> M
+
+    style E fill:#6B4C9A,color:#fff
+    style C fill:#2E75B6,color:#fff
+    style M fill:#4CAF50,color:#fff
