@@ -91,6 +91,32 @@ def create_tables():
         );
     """)
 
+    # Indexes for query performance
+    cursor.executescript("""
+        CREATE INDEX IF NOT EXISTS idx_flights_status ON flights(status);
+        CREATE INDEX IF NOT EXISTS idx_flights_delay_reason ON flights(delay_reason);
+        CREATE INDEX IF NOT EXISTS idx_flights_departure ON flights(departure_time);
+        CREATE INDEX IF NOT EXISTS idx_flights_origin_dest ON flights(origin, destination);
+
+        CREATE INDEX IF NOT EXISTS idx_complaints_flight ON passenger_complaints(flight_number);
+        CREATE INDEX IF NOT EXISTS idx_complaints_category ON passenger_complaints(category);
+        CREATE INDEX IF NOT EXISTS idx_complaints_status ON passenger_complaints(status);
+        CREATE INDEX IF NOT EXISTS idx_complaints_created ON passenger_complaints(created_at);
+
+        CREATE INDEX IF NOT EXISTS idx_cancellations_flight ON ticket_cancellations(flight_number);
+        CREATE INDEX IF NOT EXISTS idx_cancellations_reason ON ticket_cancellations(cancel_reason);
+        CREATE INDEX IF NOT EXISTS idx_cancellations_refund ON ticket_cancellations(refund_status);
+
+        CREATE INDEX IF NOT EXISTS idx_weather_airport_date ON weather_reports(airport_code, report_date);
+        CREATE INDEX IF NOT EXISTS idx_weather_disruptive ON weather_reports(is_disruptive);
+
+        CREATE INDEX IF NOT EXISTS idx_maintenance_aircraft ON maintenance_logs(aircraft_reg);
+        CREATE INDEX IF NOT EXISTS idx_maintenance_type ON maintenance_logs(maintenance_type);
+
+        CREATE INDEX IF NOT EXISTS idx_crew_flight ON crew_assignments(flight_number);
+        CREATE INDEX IF NOT EXISTS idx_crew_status ON crew_assignments(status);
+    """)
+
     conn.commit()
     conn.close()
 

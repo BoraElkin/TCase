@@ -1,6 +1,7 @@
 """Agent orchestrator - agentic loop with Claude tool use."""
 
 import json
+import logging
 import os
 import time
 from dotenv import load_dotenv
@@ -8,6 +9,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import anthropic
+
+logger = logging.getLogger(__name__)
 
 from agent.prompts import SYSTEM_PROMPT
 from agent.tool_registry import TOOLS
@@ -54,6 +57,7 @@ def run_agent(user_prompt: str) -> dict:
     start_time = time.time()
 
     for iteration in range(MAX_ITERATIONS):
+        logger.info("Iteration %d - sending request to Claude", iteration + 1)
         response = client.messages.create(
             model="claude-sonnet-4-20250514",
             max_tokens=4096,
@@ -68,11 +72,13 @@ def run_agent(user_prompt: str) -> dict:
             for block in response.content:
                 if block.type == "text":
                     final_text += block.text
+            elapsed = round(time.time() - start_time, 2)
+            logger.info("Agent completed in %.2fs, used tools: %s", elapsed, tools_used)
             return {
                 "answer": final_text,
                 "tools_used": tools_used,
                 "execution_steps": execution_steps,
-                "processing_time": round(time.time() - start_time, 2),
+                "processing_time": elapsed,
             }
 
         # If Claude wants to use tools
@@ -82,6 +88,7 @@ def run_agent(user_prompt: str) -> dict:
             tool_results = []
             for block in response.content:
                 if block.type == "tool_use":
+                    logger.info("Calling tool: %s with input: %s", block.name, json.dumps(block.input, ensure_ascii=False))
                     step_info = {
                         "iteration": iteration + 1,
                         "tool": block.name,
