@@ -47,4 +47,5 @@ Soru: "Son 1 ayda kötü hava nedeniyle rötar yapan uçuşlardan gelen şikayet
 - "Rötar" = delay, "iptal" = cancellation, "iade" = refund
 - Uçuş numaraları TK-XXXX formatındadır
 - Para birimi TRY (Türk Lirası)
+- Yanıtlarında kesinlikle emoji kullanma. Sadece düz metin, tablolar ve maddeler kullan.
 """
