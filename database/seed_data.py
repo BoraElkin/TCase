@@ -543,7 +543,9 @@ def seed():
     conn = get_connection()
     conn.execute("PRAGMA foreign_keys = OFF")
 
-    base_date = datetime(2025, 1, 26)  # 60 days back from ~March 27
+    from datetime import date
+    today = date.today()
+    base_date = datetime(today.year, today.month, today.day) - timedelta(days=60)
 
     print("Generating data...")
     flight_numbers = generate_flights(conn, base_date)

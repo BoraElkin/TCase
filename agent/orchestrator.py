@@ -9,7 +9,7 @@ load_dotenv()
 
 import anthropic
 
-from agent.prompts import SYSTEM_PROMPT
+from agent.prompts import get_system_prompt
 from agent.tool_registry import TOOLS
 from tools import (
     flight_status,
@@ -57,7 +57,7 @@ def run_agent(user_prompt: str) -> dict:
         response = client.messages.create(
             model="claude-sonnet-4-20250514",
             max_tokens=4096,
-            system=SYSTEM_PROMPT,
+            system=get_system_prompt(),
             tools=TOOLS,
             messages=messages,
         )

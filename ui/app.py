@@ -12,12 +12,118 @@ from agent.orchestrator import run_agent
 
 st.set_page_config(
     page_title="Havacılık Operasyonları AI",
-    page_icon="✈️",
+    page_icon="TK",
     layout="wide",
 )
 
-st.title("✈️ Agentic AI - Havacılık Operasyonları")
-st.caption("Turkish Technology Akıllı Otomasyon Müdürlüğü")
+# Custom styling
+st.markdown("""
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    *, html, body, [class*="css"] {
+        font-family: 'Inter', sans-serif;
+    }
+
+    .stApp {
+        background-color: #0e1117;
+    }
+
+    /* Header */
+    .main-header {
+        color: #ffffff;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0;
+        letter-spacing: -0.02em;
+    }
+    .main-subheader {
+        color: #c62828;
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-top: 2px;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Sidebar */
+    section[data-testid="stSidebar"] {
+        background-color: #161b22;
+        border-right: 1px solid #21262d;
+    }
+    section[data-testid="stSidebar"] .stMarkdown h2 {
+        color: #c62828;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    section[data-testid="stSidebar"] .stMarkdown p,
+    section[data-testid="stSidebar"] .stMarkdown li {
+        color: #b0b8c4;
+        font-size: 0.85rem;
+    }
+    section[data-testid="stSidebar"] .stMarkdown strong {
+        color: #e0e0e0;
+    }
+
+    /* Sidebar buttons */
+    section[data-testid="stSidebar"] .stButton > button {
+        background-color: #1a1f26;
+        color: #d0d7de;
+        border: 1px solid #30363d;
+        font-size: 0.82rem;
+        text-align: left;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.15s ease;
+    }
+    section[data-testid="stSidebar"] .stButton > button:hover {
+        background-color: #c62828;
+        color: #ffffff;
+        border-color: #c62828;
+    }
+
+    /* Chat messages */
+    .stChatMessage {
+        background-color: #161b22;
+        border: 1px solid #21262d;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    /* Expander */
+    .streamlit-expanderHeader {
+        background-color: #1a1f26;
+        color: #c62828;
+        font-size: 0.85rem;
+        border-radius: 6px;
+    }
+
+    /* Divider */
+    hr {
+        border-color: #21262d;
+    }
+
+    /* Chat input */
+    .stChatInput textarea {
+        font-family: 'Inter', sans-serif;
+        background-color: #161b22;
+        border: 1px solid #30363d;
+        color: #d0d7de;
+    }
+    .stChatInput textarea:focus {
+        border-color: #c62828;
+    }
+
+    /* Spinner */
+    .stSpinner > div {
+        border-top-color: #c62828 !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown('<div class="main-header">Havacılık Operasyonları Dinamik Raporlama Sistemi</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-subheader">Turkish Technology  --  Akıllı Otomasyon Müdürlüğü</div>', unsafe_allow_html=True)
 
 # Sidebar
 with st.sidebar:
